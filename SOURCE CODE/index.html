@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Virus Info Portal</title>
+
+    <style>
+        /* Simple beginner-friendly CSS (NO :root, NO @keyframes) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Segoe UI, Roboto, Arial, sans-serif
+        }
+
+        body {
+            background: #f5f8fa;
+            color: #12202a;
+            line-height: 1.5
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        /* HEADER (and banner will use same colors) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #07304a, #0b877d);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(2, 10, 16, 0.18)
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo img {
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            background: #fff;
+            padding: 3px
+        }
+
+        nav a {
+            margin-left: 14px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        /* container below fixed header */
+        .container {
+            max-width: 1100px;
+            margin: 110px auto 40px;
+            padding: 0 16px
+        }
+
+        /* HERO / BANNER */
+        .hero {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #07304a, #0b877d);
+            color: white;
+            box-shadow: 0 10px 30px rgba(2, 10, 16, 0.08)
+        }
+
+        .hero-left {
+            flex: 1;
+            padding-right: 16px
+        }
+
+        .hero-left h1 {
+            font-size: 28px;
+            margin-bottom: 10px
+        }
+
+        .hero-left p {
+            opacity: .95;
+            margin-bottom: 14px
+        }
+
+        .hero-left .cta {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .btn-primary {
+            background: #f3a712;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: #072a34;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer
+        }
+        .btn-show{
+             background:( #07304a, #0b877d) ;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: black;
+            cursor: pointer
+        }
+        /* slider frame (images in HTML) */
+        .hero-right {
+            width: 420px;
+            min-width: 260px
+        }
+
+        .slider-frame {
+            width: 100%;
+            height: 260px;
+            /* Banner height */
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            /* FULL IMAGE FIT WITHOUT CROP */
+            display: none;
+            background: #fff;
+            /* Empty space white */
+            padding: 5px;
+            /* Optional neat spacing */
+        }
+
+        .slider-frame img.active {
+            display: block
+        }
+
+        /* SECTIONS */
+        .section-title {
+            margin: 28px 0 12px;
+            font-size: 20px;
+            color: #072a34
+        }
+
+        /* categories */
+        #categories .cats {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .cat-card {
+            flex: 1;
+            min-width: 220px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(16, 36, 49, 0.04);
+            text-align: center
+        }
+
+        .cat-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px
+        }
+
+        .cat-card h3 {
+            color: #0b877d;
+            margin-bottom: 8px
+        }
+
+        /* year table div */
+        .year-block {
+            background: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eef4f3;
+            text-align: left
+        }
+
+        th {
+            background: #f8fbfb;
+            color: #07304a;
+            font-weight: 700
+        }
+
+        /* content grid: main + aside */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 18px;
+            margin-top: 18px;
+            align-items: start
+        }
+
+        /* types grid */
+        .types-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .type-small {
+            width: calc(33.333% - 8px);
+            min-width: 180px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(16, 36, 49, 0.03)
+        }
+
+        .type-small img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px
+        }
+
+        .type-small .tname {
+            font-weight: 700;
+            color: #163042
+        }
+
+        .type-small .tyear {
+            font-size: 13px;
+            color: #61727a;
+            margin-top: 6px
+        }
+
+        /* detail card */
+        .detail-wrap {
+            display: none;
+            background: #fff;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0;
+            margin-top: 14px
+        }
+
+        .detail-grid {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .detail-main {
+            flex: 1;
+            min-width: 260px
+        }
+
+        .detail-side {
+            width: 300px;
+            min-width: 260px
+        }
+
+        .detail-main h2 {
+            color: #07304a;
+            margin-bottom: 6px
+        }
+
+        .detail-main p {
+            margin-bottom: 10px;
+            color: #34484f
+        }
+
+        .detail-map {
+            width: 100%;
+            height: 220px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #dfe9e7
+        }
+
+        /* aside (right side cards) */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        aside .impact-card {
+            background: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0
+        }
+
+        aside .impact-card h4 {
+            color: #0b877d;
+            margin-bottom: 8px
+        }
+        /* side image  */
+        .card-image-only {
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e6eef0;
+
+    width: 100%;
+    max-width: 360px;   /* thoda wide, but too big nahi */
+    margin: 20px auto;
+}
+
+.card-image-only img {
+    width: 100%;
+    height: 300px;      /* lambi image */
+    object-fit: cover;  /* image hamesha neat dikhegi */
+    border-radius: 8px;
+}
+
+        /* contact & feedback */
+        .contact-card {
+            background: #fff;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 12px;
+            flex-direction: column
+        }
+
+        .contact-grid .row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .contact-grid input,
+        .contact-grid textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d7e6e6
+        }
+
+        .contact-right iframe {
+            width: 100%;
+            height: 200px;
+            border: 0;
+            border-radius: 8px
+        }
+
+        /* virus card */
+        .virus-card {
+            width: 100%;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            font-family: Arial, sans-serif;
+        }
+
+        .virus-card h2 {
+            margin-top: 0;
+            font-size: 22px;
+            color: #2a2a2a;
+        }
+
+        .virus-card p {
+            color: #444;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* About Us Card */
+        .about-card {
+            width: 100%;
+            background-color: #0b877d;
+            /* simple solid color */
+            color: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            /* simple shadow */
+        }
+
+        .about-card h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .about-card p {
+            max-width: 900px;
+            margin: 0 auto 15px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* feedback styling */
+        .feedback-card {
+            background: linear-gradient(180deg, #fff, #f7fffb);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0;
+            box-shadow: 0 6px 18px rgba(6, 25, 30, 0.04)
+        }
+
+        .feedback-card h4 {
+            color: #07304a;
+            margin-bottom: 8px
+        }
+
+        .feedback-card input,
+        .feedback-card textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d7e6e6;
+            margin-bottom: 8px
+        }
+
+        .feedback-card button {
+            background: #0b877d;
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        /* footer */
+        footer {
+            width: 100%;
+            margin: 0;
+            padding: 18px;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(90deg, #07304a, #0b877d);
+            border-radius: 0;
+        }
+
+        /* utility */
+        .muted {
+            color: #5b7077;
+            font-size: 14px
+        }
+
+        /* responsive */
+        @media (max-width:1000px) {
+            .content-grid {
+                grid-template-columns: 1fr 300px
+            }
+
+            .type-small {
+                width: calc(50% - 8px)
+            }
+        }
+
+        @media (max-width:700px) {
+            .hero {
+                flex-direction: column
+            }
+
+            .hero-right {
+                width: 100%
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr
+            }
+
+            aside {
+                order: 2
+            }
+
+            .type-small {
+                width: 100%
+            }
+
+            .detail-side {
+                width: 100%
+            }
+        }
+
+        /* corona video */
+        .responsive-video {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="images/Professional Emblem Logo for Vertex System.png" alt="logo">
+            <div>
+                <div style="font-weight:800">Vertex System</div>
+                <div style="font-size:12px;opacity:.9">Virus Awareness Hub</div>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home"
+                onclick="event.preventDefault(); document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</a>
+            <a href="#categories"
+                onclick="event.preventDefault(); document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Categories</a>
+            <a href="#year"
+                onclick="event.preventDefault(); document.getElementById('year').scrollIntoView({behavior:'smooth'})">Year-wise</a>
+            <a href="#types"
+                onclick="event.preventDefault(); document.getElementById('types').scrollIntoView({behavior:'smooth'})">Types</a>
+            <a href="#about" onclick="scrollToAbout()">About</a>
+            <a href="#contact"
+                onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <!-- HERO / BANNER -->
+        <section id="home" class="hero" aria-label="Hero banner">
+            <div class="hero-left">
+                <h1>The Science and Impact of Global Viruses.</h1>
+                <p class="muted">Understanding the world’s most dangerous viruses — how they emerge, spread, and impact
+                    human life.</p>
+                <div class="cta">
+                    <button class="btn-primary"
+                        onclick="document.getElementById('year').scrollIntoView({behavior:'smooth'})">Learn
+                        More</button>
+                    <button class="btn-outline"
+                        onclick="document.getElementById('types').scrollIntoView({behavior:'smooth'})">View
+                        Types</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="slider-frame" id="slider">
+                    <!-- images in HTML -->
+                    <img src="images/corona.jpg" alt="slide1" class="active">
+                    <img src="images/influenza pic.jfif" alt="slide2">
+                    <img src="images/hiv pic.jfif" alt="slide3">
+                    <img src="images/dangue pic.jfif" alt="slide4">
+                    <img src="images/maleria pic.jfif" alt="slide5">
+                </div>
+            </div>
+        </section>
+        <br>
+        <div class="virus-card">
+
+            <h2>What is a Virus?</h2>
+            <p>
+                A virus is a microscopic infectious agent that invades living cells, takes
+                over their machinery, and multiplies, often causing diseases in humans,
+                animals, or plants.
+            </p>
+        </div>
+
+        <!-- CATEGORIES -->
+        <section id="categories">
+            <h2 class="section-title">Categories</h2>
+            <div class="cats">
+                <div class="cat-card" data-cat="Respiratory" onclick="filterByCategory('Respiratory')">
+                    <img src="images/respiratory.jpeg" alt="">
+                    <h3>Respiratory Viruses</h3>
+                    <p class="muted">Spread by droplets and aerosols; affect airways and lungs.</p>
+                </div>
+
+                <div class="cat-card" data-cat="Blood-borne" onclick="filterByCategory('Blood-borne')">
+                    <img src="images/cat 3.webp" alt="">
+                    <h3>Blood-borne Viruses</h3>
+                    <p class="muted">Transmitted via blood or body fluids; affect immune & organs.</p>
+                </div>
+
+                <div class="cat-card" data-cat="Mosquito-borne" onclick="filterByCategory('Mosquito-borne')">
+                    <img src="images/mosq.jpg" alt="">
+                    <h3>Mosquito-borne Viruses</h3>
+                    <p class="muted">Spread by vectors; cause fever and systemic illness.</p>
+                </div>
+
+                <div class="cat-card" data-cat="Neurological" onclick="filterByCategory('Neurological')">
+                    <img src="images/neuro 2.jpeg" alt="">
+                    <h3>Neurological / Enteric Viruses</h3>
+                    <p class="muted">Affect nervous system or digestive tract; risk of long-term effects.</p>
+                </div>
+            </div>
+        </section>
+        <br>
+        <!-- corona video -->
+        <video class="responsive-video" controls autoplay muted>
+            <source
+                src="images/3D Animation_ How Do I Protect Myself From Coronavirus, COVID-19_ (online-video-cutter.com).mp4"
+                type="video/mp4">
+        </video>
+
+        <!-- YEAR-WISE -->
+        <section id="year">
+            <h2 class="section-title">Year-wise Listing</h2>
+            <div class="year-block" id="yearTable">
+                <table aria-label="Year-wise listing">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Virus / Event</th>
+                            <th>Region</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1981</td>
+                            <td>HIV discovered</td>
+                            <td>Central / West Africa</td>
+                            <td>Long-term global epidemic; ART transformed outcomes</td>
+                        </tr>
+                        <tr>
+                            <td>2002</td>
+                            <td>SARS-CoV-1</td>
+                            <td>China</td>
+                            <td>Severe respiratory outbreak; contained</td>
+                        </tr>
+                        <tr>
+                            <td>2009</td>
+                            <td>H1N1 (Swine Flu)</td>
+                            <td>Mexico / Global</td>
+                            <td>Global spread; seasonal influenza risks</td>
+                        </tr>
+                        <tr>
+                            <td>2014</td>
+                            <td>Ebola</td>
+                            <td>Guinea / Liberia</td>
+                            <td>Localized large outbreaks with high fatality</td>
+                        </tr>
+                        <tr>
+                            <td>2015</td>
+                            <td>Zika</td>
+                            <td>Brazil / Americas</td>
+                            <td>Linked to birth defects (microcephaly)</td>
+                        </tr>
+                        <tr>
+                            <td>2019–ongoing</td>
+                            <td>SARS-CoV-2 (COVID-19)</td>
+                            <td>Global</td>
+                            <td>Global pandemic; long-term social & economic effects</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CONTENT GRID: main (types + detail) + aside (impact cards) -->
+        <div class="content-grid">
+
+            <!-- MAIN: TYPES & DETAIL -->
+            <main>
+
+                <h2 class="section-title" id="types">Types</h2>
+
+                <div style="margin-bottom:8px">
+                    <button class="btn-show" onclick="showAllTypes()" >Show all</button>
+                    <span style="margin-left:10px;color:#5b7077;font-size:14px">Click a category card or a type card
+                        below.</span>
+                </div>
+
+                <!-- TYPES GRID -->
+                <div id="typesGrid" class="types-grid" aria-live="polite">
+
+                    <!-- 10 small type cards (images in HTML) -->
+                    <div class="type-small" data-id="influenzaA" data-cat="Respiratory"
+                        onclick="openDetail('influenzaA')">
+                        <img src="images/influenza a.jpg" alt="Influenza A">
+                        <div class="tname">Influenza A</div>
+                        <div class="tyear">multiple years (seasonal)</div>
+                    </div>
+
+                    <div class="type-small" data-id="influenzaB" data-cat="Respiratory"
+                        onclick="openDetail('influenzaB')">
+                        <img src="images/AZru7ad4etcnLwsQVdo0Vg-AZru7ad4f5VoRbq7lGwlCg.jpg" alt="Influenza B">
+                        <div class="tname">Influenza B</div>
+                        <div class="tyear">seasonal</div>
+                    </div>
+
+                    <div class="type-small" data-id="sars1" data-cat="Respiratory" onclick="openDetail('sars1')">
+                        <img src="images/sars cov 1.jpeg" alt="SARS1">
+                        <div class="tname">SARS-CoV-1</div>
+                        <div class="tyear">2002</div>
+                    </div>
+
+                    <div class="type-small" data-id="sars2" data-cat="Respiratory" onclick="openDetail('sars2')">
+                        <img src="images/t cor.webp" alt="SARS2">
+                        <div class="tname">SARS-CoV-2 (COVID-19)</div>
+                        <div class="tyear">2019</div>
+                    </div>
+
+                    <div class="type-small" data-id="mers" data-cat="Respiratory" onclick="openDetail('mers')">
+                        <img src="images/neuro.jpg" alt="MERS">
+                        <div class="tname">MERS</div>
+                        <div class="tyear">2012</div>
+                    </div>
+
+                    <div class="type-small" data-id="hiv1" data-cat="Blood-borne" onclick="openDetail('hiv1')">
+                        <img src="images/hiv 2.png" alt="HIV1">
+                        <div class="tname">HIV-1</div>
+                        <div class="tyear">1981</div>
+                    </div>
+
+                    <div class="type-small" data-id="ebola" data-cat="Neurological" onclick="openDetail('ebola')">
+                        <img src="images/neurolojical virus.jpeg" alt="Ebola">
+                        <div class="tname">Ebola</div>
+                        <div class="tyear">2014</div>
+                    </div>
+
+                    <div class="type-small" data-id="zika" data-cat="Mosquito-borne" onclick="openDetail('zika')">
+                        <img src="images/zika.jpeg" alt="Zika">
+                        <div class="tname">Zika Virus</div>
+                        <div class="tyear">2015</div>
+                    </div>
+
+                    <div class="type-small" data-id="dengue" data-cat="Mosquito-borne" onclick="openDetail('dengue')">
+                        <img src="images/cat 4.jpg" alt="Dengue">
+                        <div class="tname">Dengue Virus</div>
+                        <div class="tyear">endemic</div>
+                    </div>
+
+                    <div class="type-small" data-id="polio" data-cat="Neurological" onclick="openDetail('polio')">
+                        <img src="images/polio.jpeg" alt="Polio">
+                        <div class="tname">Polio Virus</div>
+                        <div class="tyear">historic</div>
+                    </div>
+
+                </div> <!-- end types-grid -->
+
+                <!-- DETAIL (hidden until click) -->
+                <div id="detail" class="detail-wrap" aria-hidden="true">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                        <h3 id="detailTitle">Type details</h3>
+                        <div>
+                            <button class="btn-outline" onclick="closeDetail()">Close</button>
+                        </div>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="detail-main">
+                            <h2 id="d-name">Name here</h2>
+                            <div id="d-meta" class="muted">Year · Category · Origin</div>
+                            <p id="d-desc">Full description goes here explaining the virus type in simple words for
+                                students.</p>
+
+                            <p><strong>Symptoms:</strong> <span id="d-symp"></span></p>
+                            <p><strong>Precautions:</strong> <span id="d-prec"></span></p>
+                        </div>
+
+                        <div class="detail-side">
+                            <div style="background:#f7fbfb;padding:10px;border-radius:8px;margin-bottom:10px">
+                                <strong>Impact summary</strong>
+                                <p id="d-impact" style="margin-top:8px">Short impact text...</p>
+                            </div>
+
+                            <div>
+                                <div style="font-weight:700;margin-bottom:8px">Origin / Map</div>
+                                <div id="d-map" class="detail-map" aria-label="Map area"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- ASIDE: two impact cards (on right side desktop) and one image card-->
+            <aside aria-label="Effects on humans">
+                <div class="impact-card">
+                    <h4>Short-term effects</h4>
+                    <p class="muted">Many viral infections cause fever, respiratory distress, dehydration, and require
+                        acute medical care for vulnerable people. Rapid identification and supportive care reduce
+                        mortality.</p>
+                </div>
+
+                <div class="impact-card">
+                    <h4>Long-term effects</h4>
+                    <p class="muted">Some viruses lead to chronic conditions (e.g., HIV), long recovery (post-viral
+                        fatigue/long-COVID), or neurological damage. Public health measures and vaccination reduce
+                        long-term burden.</p>
+                </div>
+                <div class="card-image-only">
+    <img src="images/end p.png" alt="Image">
+</div>
+                
+            </aside>
+
+        </div> <!-- end content-grid -->
+        <section id="about">
+            <div class="about-card">
+                <h2>About Vertex System</h2>
+                <p>Welcome to <strong>Vertex System</strong> — your ultimate educational hub for exploring the biology,
+                    spread, and global impact of major human viruses.</p>
+                <p>We provide clear, concise, and interactive information on virus types, outbreaks, symptoms,
+                    precautions, and more. Our mission is to empower students, researchers, and curious minds worldwide
+                    with accurate and easy-to-understand virus data.</p>
+                <p>Using interactive cards, maps, and real-time updates, <strong>Vertex System</strong> makes learning
+                    about viruses engaging, visual, and impactful.</p>
+            </div>
+        </section>
+        <!-- CONTACT & FEEDBACK -->
+        <section id="contact" style="margin-top:22px">
+            <h2 class="section-title">Contact & Feedback</h2>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <div class="contact-card contact-card-left" style="flex:1;min-width:280px">
+                    <div class="contact-card-inner contact-card" style="padding:12px">
+                        <h3 style="margin-bottom:8px">Contact Us</h3>
+                        <p><strong>Phone:</strong> +92-306-1656726</p>
+                        <p><strong>Email:</strong> info@vertexsystem.com</p>
+                        <p><strong>Address:</strong> 12 Health Park Rd, Your City</p>
+                        <div style="margin-top:10px">
+                            <iframe src="https://maps.google.com/maps?q=Karachi&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                                style="width:100%;height:220px;border:0;border-radius:8px"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="width:380px;min-width:280px">
+                    <div class="feedback-card">
+                        <h4>Send Feedback</h4>
+                        <form id="feedbackForm" onsubmit="submitFeedback(event)" novalidate>
+                            <input id="fb-name" type="text" placeholder="Your name (optional)">
+                            <input id="fb-email" type="email" placeholder="Email (optional)">
+                            <textarea id="fb-message" rows="5" placeholder="Your feedback..." required></textarea>
+                            <div style="display:flex;gap:8px;align-items:center">
+                                <button type="submit" class="btn-primary" style="background:#0b877d">Send</button>
+                                <div id="fb-status" style="color:#0b877d;font-weight:700"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+    </div> <!-- end container -->
+    <footer style="margin-top:26px">
+        <p style="color:#fff">© 2025 Vertex System <span>(Virus Info Portal)</span>. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SIMPLE JS (slider, types detail, filtering, feedback) -->
+    <script>
+        // Slider: rotate images every 2 seconds (HTML images only)
+        (function () {
+            const slides = document.querySelectorAll('#slider img');
+            let i = 0;
+            setInterval(() => {
+                slides[i].classList.remove('active');
+                i = (i + 1) % slides.length;
+                slides[i].classList.add('active');
+            }, 2000);
+        })();
+
+        // Data for types
+        const TYPES = {
+            influenzaA: {
+                name: 'Influenza A',
+                year: 'Seasonal / pandemic years',
+                category: 'Respiratory',
+                origin: 'Worldwide',
+                desc: 'Influenza A is a rapidly mutating respiratory virus responsible for yearly flu seasons and occasional global pandemics.',
+                symptoms: 'Fever, sore throat, cough, muscle pain, fatigue',
+                precautions: 'Annual vaccination, hand washing, avoid crowded places, stay home when sick',
+                impact: 'Affects around 1 billion people every year and causes an estimated 290,000–650,000 deaths globally.',
+                mapQuery: 'Global'
+            },
+
+            influenzaB: {
+                name: 'Influenza B',
+                year: 'Seasonal',
+                category: 'Respiratory',
+                origin: 'Worldwide',
+                desc: 'Influenza B is a seasonal flu virus that mainly affects children and adults. It mutates less frequently than Influenza A.',
+                symptoms: 'Fever, muscle aches, cough, sore throat, headache',
+                precautions: 'Seasonal vaccination, hygiene, avoid close contact with sick individuals',
+                impact: 'Causes yearly outbreaks and contributes significantly to seasonal flu hospitalizations.',
+                mapQuery: 'Global'
+            },
+
+            sars1: {
+                name: 'SARS-CoV-1',
+                year: '2002',
+                category: 'Respiratory',
+                origin: 'Guangdong, China',
+                desc: 'SARS-CoV-1 is a severe coronavirus that caused an international outbreak in 2002–2003 with a high fatality rate.',
+                symptoms: 'Fever, dry cough, breathing difficulty, pneumonia',
+                precautions: 'Isolation, quarantine, mask use, strict infection control',
+                impact: 'Over 8,000 cases and 774 deaths reported before the outbreak was contained.',
+                mapQuery: 'Guangdong, China'
+            },
+
+            sars2: {
+                name: 'SARS-CoV-2 (COVID-19)',
+                year: '2019',
+                category: 'Respiratory',
+                origin: 'Wuhan, China',
+                desc: 'COVID-19 is a novel coronavirus that caused a global pandemic, affecting respiratory and multiple organ systems.',
+                symptoms: 'Fever, cough, loss of smell/taste, breathing difficulty, body pain',
+                precautions: 'Vaccination, masks, ventilation, testing, isolation when sick',
+                impact: 'Over 700 million confirmed cases and more than 7 million reported deaths worldwide.',
+                mapQuery: 'Wuhan, China'
+            },
+
+            mers: {
+                name: 'MERS (Middle East Respiratory Syndrome)',
+                year: '2012',
+                category: 'Respiratory',
+                origin: 'Middle East',
+                desc: 'MERS is a coronavirus that causes severe respiratory illness and has a high case-fatality rate.',
+                symptoms: 'Fever, cough, shortness of breath, severe pneumonia',
+                precautions: 'Avoid camel contact, use PPE, follow strict infection-control practices',
+                impact: 'Around 2,500 reported cases with more than 850 deaths, showing a fatality rate of nearly 35%.',
+                mapQuery: 'Saudi Arabia'
+            },
+
+            hiv1: {
+                name: 'HIV-1',
+                year: '1981',
+                category: 'Blood-borne',
+                origin: 'Central / West Africa',
+                desc: 'HIV-1 weakens the immune system and can lead to AIDS if untreated. Modern therapy allows long-term control of the virus.',
+                symptoms: 'Flu-like symptoms early on, long asymptomatic period, immune weakness in later stages',
+                precautions: 'Safe sex, regular testing, clean needles, antiretroviral therapy',
+                impact: 'Over 85 million people infected worldwide since discovery; approximately 40 million deaths recorded globally.',
+                mapQuery: 'Central Africa'
+            },
+
+            ebola: {
+                name: 'Ebola Virus',
+                year: '2014 outbreak',
+                category: 'Neurological',
+                origin: 'West Africa',
+                desc: 'Ebola is a severe viral disease causing hemorrhagic fever and has a very high fatality rate during outbreaks.',
+                symptoms: 'Fever, vomiting, bleeding, organ failure',
+                precautions: 'Strict infection control, protective equipment, safe burial procedures',
+                impact: 'More than 28,000 cases and over 11,000 deaths during the 2014–2016 West Africa outbreak.',
+                mapQuery: 'Guinea'
+            },
+
+            zika: {
+                name: 'Zika Virus',
+                year: '2015 outbreak',
+                category: 'Mosquito-borne',
+                origin: 'Brazil',
+                desc: 'Zika is a mosquito-borne virus linked to birth defects, especially microcephaly in newborns when pregnant women are infected.',
+                symptoms: 'Mild fever, rash, joint pain, red eyes; serious risk during pregnancy',
+                precautions: 'Mosquito control, repellents, avoid travel to outbreak areas during pregnancy',
+                impact: 'Over 1.5 million infections during initial outbreaks, causing serious public health concern.',
+                mapQuery: 'Brazil'
+            },
+
+            dengue: {
+                name: 'Dengue Virus',
+                year: 'Endemic',
+                category: 'Mosquito-borne',
+                origin: 'Tropical regions',
+                desc: 'Dengue is a mosquito-transmitted virus causing high fever and severe joint pain. Severe dengue can be life-threatening.',
+                symptoms: 'High fever, severe headache, joint pain, rash, pain behind the eyes',
+                precautions: 'Mosquito control, early medical care, community prevention programs',
+                impact: 'Estimated 390 million infections annually, with thousands of severe cases and deaths.',
+                mapQuery: 'Tropical regions'
+            },
+
+            polio: {
+                name: 'Polio Virus',
+                year: 'Historic outbreaks',
+                category: 'Neurological',
+                origin: 'Worldwide (historic)',
+                desc: 'Polio is a viral disease that can cause paralysis. Global vaccination campaigns have nearly eradicated it.',
+                symptoms: 'Most cases are mild; severe cases may lead to paralysis',
+                precautions: 'Oral and inactivated polio vaccines',
+                impact: 'Cases reduced by over 99% worldwide; a few hundred cases remain in limited regions.',
+                mapQuery: 'Pakistan'
+            }
+        };
+
+        // Open detail
+        function openDetail(id) {
+            const data = TYPES[id];
+            if (!data) return;
+            document.getElementById('detail').style.display = 'block';
+            document.getElementById('detail').setAttribute('aria-hidden', 'false');
+            document.getElementById('detailTitle').textContent = data.name + ' — Details';
+            document.getElementById('d-name').textContent = data.name;
+            document.getElementById('d-meta').textContent = data.year + ' · ' + data.category + ' · ' + data.origin;
+            document.getElementById('d-desc').textContent = data.desc;
+            document.getElementById('d-symp').textContent = data.symptoms;
+            document.getElementById('d-prec').textContent = data.precautions;
+            document.getElementById('d-impact').textContent = data.impact;
+
+            // insert map iframe (search query)
+            const q = encodeURIComponent(data.mapQuery || data.origin || data.name);
+            const iframe = '<iframe src="https://maps.google.com/maps?q=' + q + '&z=5&output=embed" style="width:100%;height:100%;border:0;"></iframe>';
+            document.getElementById('d-map').innerHTML = iframe;
+
+            // smooth scroll
+            document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeDetail() {
+            document.getElementById('detail').style.display = 'none';
+            document.getElementById('detail').setAttribute('aria-hidden', 'true');
+        }
+
+        // filter types by category (categories link to types)
+        function filterByCategory(cat) {
+            // show only those with data-cat === cat
+            const cards = document.querySelectorAll('.type-small');
+            cards.forEach(c => {
+                if (c.getAttribute('data-cat') === cat) c.style.display = 'block';
+                else c.style.display = 'none';
+            });
+            // scroll to types
+            document.getElementById('types').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAllTypes() {
+            const cards = document.querySelectorAll('.type-small');
+            cards.forEach(c => c.style.display = 'block');
+            document.getElementById('types').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Feedback: save to localStorage (simple)
+        function submitFeedback(e) {
+            e.preventDefault();
+            const name = document.getElementById('fb-name').value.trim();
+            const email = document.getElementById('fb-email').value.trim();
+            const msg = document.getElementById('fb-message').value.trim();
+            if (!msg) { document.getElementById('fb-status').textContent = 'Please type a message.'; return; }
+            const store = JSON.parse(localStorage.getItem('virus_feedback') || '[]');
+            store.unshift({ name, email, msg, ts: new Date().toISOString() });
+            localStorage.setItem('virus_feedback', JSON.stringify(store));
+            document.getElementById('fb-status').textContent = 'Thanks — feedback saved locally.';
+            document.getElementById('feedbackForm').reset();
+        }
+
+        // optional: on load show all types
+        window.addEventListener('load', function () {
+            showAllTypes();
+        });
+    </script>
+</body>
+
+</html>
